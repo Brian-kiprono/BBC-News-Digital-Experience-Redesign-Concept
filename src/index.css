@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-serif: 'Source Serif 4', Georgia, Cambria, 'Times New Roman', serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --bbc-red: #BB1919;
+    --bbc-red-hover: #991111;
+    --surface-canvas: #FFFFFF;
+    --surface-subtle: #F6F6F4;
+    --surface-elevated: #FFFFFF;
+    --border-hairline: #E4E3DF;
+    --text-primary: #141414;
+    --text-secondary: #525252;
+  }
+
+  .dark {
+    --bbc-red: #E52D2D;
+    --bbc-red-hover: #FF4545;
+    --surface-canvas: #0E0E10;
+    --surface-subtle: #161619;
+    --surface-elevated: #1C1C20;
+    --border-hairline: #2B2B30;
+    --text-primary: #F4F4F2;
+    --text-secondary: #A1A1A6;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-editorial {
+    text-wrap: balance;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-sans-ui {
+  font-family: var(--font-sans);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle horizontal scroll hide for secondary nav */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Editorial drop cap for long-form articles */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.6rem;
+  font-weight: 700;
+  float: left;
+  line-height: 0.85;
+  margin-right: 0.75rem;
+  margin-top: 0.25rem;
+  color: var(--bbc-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
